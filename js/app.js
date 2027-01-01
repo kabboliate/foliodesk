@@ -342,6 +342,21 @@
     setZoom((zoomMode === "fit" ? 1 : zoomLevel) / 1.25);
   });
   $("zoomFit").addEventListener("click", function () { zoomMode = "fit"; applyZoom(); });
+  /* Wheel over the page = zoom (anchored at cursor); wheel outside the
+     page (preview background) scrolls the pane normally. */
+  $("sheetWrap").addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var vp = $("previewViewport"), wrap = $("sheetWrap");
+    var rect = wrap.getBoundingClientRect();
+    var px = (e.clientX - rect.left) / rect.width;
+    var py = (e.clientY - rect.top) / rect.height;
+    var delta = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? vp.clientHeight : 1);
+    var current = zoomMode === "fit" ? 1 : zoomLevel;
+    setZoom(current * Math.exp(-delta * 0.0015));
+    var next = wrap.getBoundingClientRect();
+    vp.scrollLeft += (next.left + px * next.width) - e.clientX;
+    vp.scrollTop += (next.top + py * next.height) - e.clientY;
+  }, { passive: false });
   window.addEventListener("resize", applyZoom);
   $("tabEdit").addEventListener("click", function () { toggleTo("edit"); });
   $("tabPreview").addEventListener("click", function () { toggleTo("preview"); });

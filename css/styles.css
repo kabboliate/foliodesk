@@ -146,7 +146,7 @@ button { cursor: pointer; }
 .zoom-label { min-width: 52px; text-align: center; font-size: 14px; font-weight: 500; color: var(--muted); }
 .preview-viewport { flex: 1; min-height: 0; overflow: auto; padding: 24px; }
 .page-stack { display: flex; flex-direction: column; align-items: center; gap: 24px; min-width: min-content; }
-.sheet-wrap { margin: 0 auto; flex: none; }
+.sheet-wrap { margin: 0 auto; flex: none; cursor: zoom-in; }
 
 /* The A4 sheet: exact replica of Kabbo's original AI Studio cover
    (CoverPageRenderer.tsx, baust_classic layout, 794x1123px @96dpi).
