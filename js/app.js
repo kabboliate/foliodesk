@@ -166,12 +166,39 @@
       img.src = currentUniversity().crest;
     });
   }
+  function decodeImage(src) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, 1200 / img.naturalWidth);
+          var c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          var ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          var px = ctx.getImageData(0, 0, c.width, c.height);
+          resolve({ width: c.width, height: c.height, rgba: px.data });
+        } catch (e) { resolve(null); }
+      };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
+    });
+  }
   function download() {
     var s = state();
-    s.docTitle = s.universityShort + " Assignment Cover Page" +
+    s.docTitle = s.universityShort + " Assignment" +
       (s.courseCode ? " - " + s.courseCode : "");
-    return loadCrest().then(function (crest) {
-      return window.FolioPdf.buildPdf(s, crest);
+    var doc = window.FolioDeskDoc ? window.FolioDeskDoc.documentModel() : null;
+    var imgJobs = [];
+    if (doc) doc.blocks.forEach(function (b) {
+      if (b.type === "image" && b.src) {
+        imgJobs.push(decodeImage(b.src).then(function (rgba) { b.rgba = rgba; }));
+      }
+    });
+    return Promise.all([loadCrest()].concat(imgJobs)).then(function (res) {
+      return window.FolioPdf.buildPdf(s, res[0], doc);
     }).then(function (bytes) {
       var blob = new Blob([bytes], { type: "application/pdf" });
       var a = document.createElement("a");
@@ -240,7 +267,9 @@
   }
   function applyZoom() {
     var w = fitWidth() * (zoomMode === "fit" ? 1 : zoomLevel);
-    $("sheetWrap").style.width = Math.round(w) + "px";
+    document.querySelectorAll("#pageStack .sheet-wrap").forEach(function (wrap) {
+      wrap.style.width = Math.round(w) + "px";
+    });
     $("zoomLabel").textContent = zoomMode === "fit" ? "Fit" : Math.round(zoomLevel * 100) + "%";
   }
   function setZoom(level) {
@@ -344,9 +373,11 @@
   $("zoomFit").addEventListener("click", function () { zoomMode = "fit"; applyZoom(); });
   /* Wheel over the page = zoom (anchored at cursor); wheel outside the
      page (preview background) scrolls the pane normally. */
-  $("sheetWrap").addEventListener("wheel", function (e) {
+  $("pageStack").addEventListener("wheel", function (e) {
+    var wrap = e.target.closest(".sheet-wrap");
+    if (!wrap) return; // outside pages: pane scrolls normally
     e.preventDefault();
-    var vp = $("previewViewport"), wrap = $("sheetWrap");
+    var vp = $("previewViewport");
     var rect = wrap.getBoundingClientRect();
     var px = (e.clientX - rect.left) / rect.width;
     var py = (e.clientY - rect.top) / rect.height;
@@ -362,4 +393,8 @@
   $("tabPreview").addEventListener("click", function () { toggleTo("preview"); });
 
   window.FolioDesk = { state: state, download: download, filename: filename };
+  window.FolioDeskUI = {
+    applyZoom: applyZoom,
+    resetCover: function () { $("resetBtn").click(); }
+  };
 })();

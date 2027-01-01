@@ -1,12 +1,13 @@
-# FolioDesk — BAUST Cover Page Maker
+# FolioDesk — BAUST Cover Page & Assignment Editor
 
-Free assignment cover page maker for Bangladesh Army University of Science and
-Technology (BAUST), Saidpur students. No ads, no sign-up, no server.
-Type your details once (they are remembered in your own browser), download a
-print-ready A4 PDF in seconds.
+Free cover page maker + full assignment editor for Bangladesh Army
+University of Science and Technology (BAUST), Saidpur students. No ads,
+no sign-up, no server. Make the cover, write the assignment, download one
+print-ready A4 PDF. Everything autosaves in your own browser.
 
-This is the lean rebuild of Kabbo's original Google AI Studio app
-(cover page only — assignment editor, admin and sign-in dropped on purpose).
+Rebuild of Kabbo's original Google AI Studio app: cover page first
+(2027-01-01 lean launch), full assignment editor + document settings added
+the same day at his request (admin/sign-in remain dropped).
 The site UI is new; the **cover page itself is an exact replica of the
 original** (Kabbo's instruction, 2027-01-01: "Use the same cover we had on
 Google AI Studio. Don't change it. Use that exactly."). Preview, PDF and
@@ -47,12 +48,14 @@ because snapshot push is UTF-8 only).
 
 ## How it works
 
-- `index.html` — app shell (2027-01-01 UI v2 per Kabbo): static left sidebar
-  (big FolioDesk title, department chips, accordion form sections with
-  Continue, sticky Download/Print/Clear) + fixed right preview pane that
-  scrolls internally with zoom in/out/fit and a page-stack container for
-  future multi-page documents. No hero/steps/FAQ. SEO/OG/JSON-LD kept
-  (FAQ schema removed with the FAQ). Canonical: cover.nirapoddokan.com.
+- `index.html` — app shell (UI v3): static left sidebar with
+  Cover Page | Assignment | Settings tabs (sidebar widens on Assignment for
+  writing width), department chips, accordion cover form, sticky
+  Download/Print/Clear; fixed right preview pane, internal scroll,
+  zoom buttons + wheel-over-page zoom / wheel-outside scroll, page
+  prev/next + Page x/N. Material navy/green palette Kabbo approved;
+  direction from Taste Skill (switchboard/proof/folio) + UI UX Pro Max
+  (MD3 tonal surfaces, pill tabs/chips). No hero/steps/FAQ.
 - `css/styles.css` — design system (navy `#1e3a5f` + green `#047857`,
   Outfit/Work Sans) for the site around the editor. The cover sheet is the
   original 794×1123px design scaled with CSS container units (`--u` = one
@@ -63,13 +66,27 @@ because snapshot push is UTF-8 only).
   (name/ID/department/level/term/teacher, device-only), gentle empty-field
   warning before download, accordion + preview zoom logic, mobile
   Edit/Preview toggle + sticky download bar.
-- `js/pdf.js` — hand-written vector PDF generator; the cover drawing is a
-  faithful port of the original `renderCoverPageToPdf` coordinates
-  (PX_TO_MM = 210/794, Times Bold 17/20pt headings, Times Italic 12/11pt
-  labels/boxes, Helvetica 11pt values, 2px box borders).
-  No library, no CDN, works offline. Note: PDF text uses the Times core font
-  (Latin script); names in Bangla script print correctly via the Print button
-  but are dropped from the generated PDF — type names in English for the PDF.
+- `js/editor.js` — assignment editor (contenteditable, no libraries):
+  undo/redo, Normal/H1–H3, 4 font families, 9–24pt sizes, bold/italic/
+  underline/strikethrough/overline, text color + highlight palettes (the
+  original's exact colors), clear formatting, alignment, line/paragraph
+  spacing, bullet/numbered lists, indent/outdent, image insert (file or
+  URL, width 40/70/100%, align), table insert, divider, manual page
+  break. Paste/restore HTML is whitelist-sanitized. Settings match the
+  original defaults (standard 25.4mm margins, Times 12pt, 1.5 spacing,
+  8pt paragraph spacing, page numbers bottom-center, cover number hidden,
+  include cover). Content + settings autosave to localStorage; preview
+  paginates assignment pages after the cover (long paragraphs split
+  across pages, manual breaks honored).
+- `js/pdf.js` — hand-written vector PDF generator. Page 1 cover drawing
+  is the unchanged faithful port of the original `renderCoverPageToPdf`
+  coordinates. Assignment pages flow after it honoring headings
+  (18/15/13pt bold, as original), fonts, sizes, bold/italic/underline/
+  strike/overline, color, highlight, alignment/justify, lists, tables,
+  images, dividers, margins and page numbers. No library, no CDN, works
+  offline. Note: PDF core fonts are Latin script; Bangla-script text
+  prints correctly via the Print button but is dropped from the
+  generated PDF — write the PDF version in English.
 
 ## Add a university or department
 
@@ -99,4 +116,5 @@ do not swap them in.
 - [x] Cover format: exact replica of the original AI Studio cover
       (verified against its source, 2027-01-01). Still worth one check
       against a current department sample before promoting to students.
-- [ ] Phase 2 candidates: assignment editor, more universities, lab report cover.
+- [x] Assignment editor + settings (2027-01-01, UI v3, awaiting Kabbo approval to publish).
+- [ ] More universities, lab report cover.

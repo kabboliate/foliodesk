@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BAUST Assignment Cover Page Maker — Free, No Ads, No Sign-Up | FolioDesk</title>
-<meta name="description" content="Make your Bangladesh Army University of Science and Technology (BAUST), Saidpur assignment cover page in under a minute. Free, no pop-up ads, no sign-up. Download a print-ready A4 PDF.">
+<title>BAUST Assignment Cover Page &amp; Assignment Editor — Free, No Ads | FolioDesk</title>
+<meta name="description" content="Make your BAUST, Saidpur assignment cover page, write the full assignment, and download a print-ready A4 PDF. Free, no pop-up ads, no sign-up.">
 <link rel="canonical" href="https://cover.nirapoddokan.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BAUST Assignment Cover Page Maker — Free, No Ads | FolioDesk">
@@ -30,7 +30,7 @@
 }
 </script>
 </head>
-<body data-view="edit">
+<body data-view="edit" data-tab="cover">
 <div class="app" id="editor">
 
   <aside class="sidebar">
@@ -39,16 +39,21 @@
         <img src="assets/baust-logo.png" alt="" width="38" height="38">
         <span class="brand-text">
           <span class="brand-name">FolioDesk</span>
-          <span class="brand-sub">BAUST assignment cover page</span>
+          <span class="brand-sub">BAUST cover page &amp; assignment editor</span>
         </span>
       </a>
+      <nav class="main-tabs" role="tablist" aria-label="Document sections">
+        <button type="button" role="tab" data-tab-btn="cover" aria-selected="true">Cover Page</button>
+        <button type="button" role="tab" data-tab-btn="assignment" aria-selected="false">Assignment</button>
+        <button type="button" role="tab" data-tab-btn="settings" aria-selected="false">Settings</button>
+      </nav>
       <div class="mobile-toggle" role="tablist" aria-label="Editor view">
         <button type="button" id="tabEdit" role="tab" aria-selected="true">Edit</button>
         <button type="button" id="tabPreview" role="tab" aria-selected="false">Preview</button>
       </div>
     </header>
 
-    <div class="sidebar-scroll">
+    <div class="sidebar-scroll" id="panelCover" data-panel="cover">
       <nav class="dept-block" aria-label="Start with your department">
         <h2>Start with your department</h2>
         <div class="dept-grid" id="deptLinks"></div>
@@ -178,6 +183,149 @@
       </form>
     </div>
 
+
+    <div class="sidebar-scroll editor-panel" id="panelAssignment" data-panel="assignment" hidden>
+      <div class="editor-toolbar" id="editorToolbar" role="toolbar" aria-label="Assignment formatting">
+        <div class="tb-row">
+          <button type="button" class="tb-btn" data-cmd="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+          <span class="tb-sep"></span>
+          <select id="tbStyle" aria-label="Text style" title="Text style">
+            <option value="p">Normal</option><option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option><option value="h3">Heading 3</option>
+          </select>
+          <select id="tbFont" aria-label="Font family" title="Font family">
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Arial">Arial</option><option value="Georgia">Georgia</option>
+            <option value="Courier New">Courier New</option>
+          </select>
+          <select id="tbSize" aria-label="Font size" title="Font size">
+            <option>9pt</option><option>10pt</option><option>11pt</option>
+            <option selected>12pt</option><option>14pt</option><option>16pt</option>
+            <option>18pt</option><option>20pt</option><option>24pt</option>
+          </select>
+        </div>
+        <div class="tb-row">
+          <button type="button" class="tb-btn tb-text" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+          <button type="button" class="tb-btn tb-text" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button>
+          <button type="button" class="tb-btn tb-text" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button>
+          <button type="button" class="tb-btn tb-text" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+          <button type="button" class="tb-btn tb-text" data-cmd="overline" title="Overline" aria-label="Overline"><span class="overline">O</span></button>
+          <span class="tb-sep"></span>
+          <span class="tb-pop-wrap">
+            <button type="button" class="tb-btn" id="tbColorBtn" title="Text color" aria-label="Text color" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16z"/><path d="m13.5 6.5 3 3"/></svg><span class="tb-swatch" id="tbColorSwatch"></span></button>
+            <span class="tb-pop" id="tbColorPop" hidden></span>
+          </span>
+          <span class="tb-pop-wrap">
+            <button type="button" class="tb-btn" id="tbHiBtn" title="Text highlight" aria-label="Text highlight" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><span class="tb-swatch" id="tbHiSwatch"></span></button>
+            <span class="tb-pop" id="tbHiPop" hidden></span>
+          </span>
+          <button type="button" class="tb-btn" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting"><svg viewBox="0 0 24 24"><path d="m13 11 8-8 3 3-8 8"/><path d="m5 13-2 9h9l-2-2"/><path d="M5 13a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-1 1H6l-3-3z" transform="translate(-2 -1) scale(.92)"/></svg></button>
+        </div>
+        <div class="tb-row">
+          <button type="button" class="tb-btn" data-cmd="justifyLeft" title="Align left" aria-label="Align left"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="justifyCenter" title="Align center" aria-label="Align center"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="justifyRight" title="Align right" aria-label="Align right"><svg viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M6 18h14"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="justifyFull" title="Justify" aria-label="Justify"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <span class="tb-sep"></span>
+          <select id="tbLine" aria-label="Line spacing" title="Line spacing">
+            <option value="">Line spacing</option><option value="1.15">1.15</option>
+            <option value="1.3">1.30</option><option value="1.5">1.50</option>
+            <option value="1.75">1.75</option><option value="2">2.00</option>
+          </select>
+          <select id="tbPara" aria-label="Paragraph spacing" title="Paragraph spacing after">
+            <option value="">Para spacing</option><option value="0">0 pt</option>
+            <option value="4">4 pt</option><option value="6">6 pt</option>
+            <option value="8">8 pt</option><option value="10">10 pt</option>
+            <option value="12">12 pt</option><option value="16">16 pt</option>
+          </select>
+        </div>
+        <div class="tb-row">
+          <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list"><svg viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 5h1v4M3.5 15.5c.8-.7 2.5-.5 2.5.8 0 1.2-1.7 1.7-2.5 2.7h3"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="outdent" title="Decrease indent" aria-label="Decrease indent"><svg viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10"/><path d="m7 9-3 3 3 3"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="indent" title="Increase indent" aria-label="Increase indent"><svg viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10"/><path d="m4 9 3 3-3 3"/></svg></button>
+          <span class="tb-sep"></span>
+          <button type="button" class="tb-btn" id="tbImage" title="Insert image" aria-label="Insert image"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></button>
+          <button type="button" class="tb-btn" id="tbTable" title="Insert table" aria-label="Insert table"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button>
+          <button type="button" class="tb-btn" id="tbDivider" title="Insert horizontal divider" aria-label="Insert horizontal divider"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg></button>
+          <button type="button" class="tb-btn" id="tbPageBreak" title="Insert manual page break" aria-label="Insert manual page break"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M3 12h18" stroke-dasharray="3 3"/></svg></button>
+          <input type="file" id="imageFile" accept="image/*" hidden>
+        </div>
+        <div class="tb-dialog" id="tbDialog" hidden></div>
+        <div class="tb-dialog" id="imageBar" hidden>
+          <span>Image width</span>
+          <button type="button" class="chip-btn" data-imgw="40">40%</button>
+          <button type="button" class="chip-btn" data-imgw="70">70%</button>
+          <button type="button" class="chip-btn" data-imgw="100">100%</button>
+          <span class="tb-sep"></span>
+          <button type="button" class="chip-btn" data-imga="left">Left</button>
+          <button type="button" class="chip-btn" data-imga="center">Center</button>
+          <button type="button" class="chip-btn" data-imga="right">Right</button>
+        </div>
+      </div>
+      <div class="editor-body doc-body" id="editorBody" contenteditable="true" role="textbox"
+           aria-multiline="true" aria-label="Assignment text"
+           data-placeholder="Write your assignment here. Headings, lists, tables and images are supported."></div>
+      <p class="editor-meta"><span id="wordCount">0 words</span> · Saved automatically on this device.</p>
+    </div>
+
+    <div class="sidebar-scroll" id="panelSettings" data-panel="settings" hidden>
+      <section class="set-block">
+        <h2>Page margins</h2>
+        <div class="preset-row" role="group" aria-label="Margin preset">
+          <button type="button" class="preset" data-preset="standard"><b>Standard</b><span>25.4 mm (1 in)</span></button>
+          <button type="button" class="preset" data-preset="narrow"><b>Narrow</b><span>19 mm (0.75 in)</span></button>
+          <button type="button" class="preset" data-preset="wide"><b>Wide</b><span>31.75 mm (1.25 in)</span></button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="setMarginTop">Top (mm)</label><input id="setMarginTop" type="number" min="10" max="45" step="0.1"></div>
+          <div class="field"><label for="setMarginBottom">Bottom (mm)</label><input id="setMarginBottom" type="number" min="10" max="45" step="0.1"></div>
+          <div class="field"><label for="setMarginLeft">Left (mm)</label><input id="setMarginLeft" type="number" min="10" max="45" step="0.1"></div>
+          <div class="field"><label for="setMarginRight">Right (mm)</label><input id="setMarginRight" type="number" min="10" max="45" step="0.1"></div>
+        </div>
+      </section>
+      <section class="set-block">
+        <h2>Default typography</h2>
+        <div class="field"><label for="setFont">Font family</label>
+          <select id="setFont"><option>Times New Roman</option><option>Arial</option>
+          <option>Georgia</option><option>Courier New</option></select></div>
+        <div class="grid-2">
+          <div class="field"><label for="setSize">Font size (pt)</label>
+            <select id="setSize"><option>10</option><option>11</option><option selected>12</option>
+            <option>13</option><option>14</option></select></div>
+          <div class="field"><label for="setLine">Line spacing</label>
+            <select id="setLine"><option value="1.15">1.15</option><option value="1.3">1.30</option>
+            <option value="1.5">1.50 (Academic Standard)</option><option value="1.75">1.75</option>
+            <option value="2">2.00 (Double)</option></select></div>
+        </div>
+        <div class="field"><label for="setPara">Paragraph spacing (pt)</label>
+          <select id="setPara"><option>0</option><option>4</option><option>6</option>
+          <option selected>8</option><option>10</option><option>12</option><option>16</option></select></div>
+      </section>
+      <section class="set-block">
+        <h2>Pagination &amp; cover page</h2>
+        <label class="check-row"><span>Include University Cover Page</span>
+          <input type="checkbox" id="setIncludeCover" checked></label>
+        <label class="check-row"><span>Show Page Numbers</span>
+          <input type="checkbox" id="setShowNumbers" checked></label>
+        <div id="numberOptions">
+          <label class="check-row"><span>Hide page number on Cover Page</span>
+            <input type="checkbox" id="setSkipCover" checked></label>
+          <div class="field"><label>Page Number Position</label>
+            <div class="preset-row two" role="group" aria-label="Page number position">
+              <button type="button" class="preset" data-pos="bottom-center"><b>Bottom Center</b></button>
+              <button type="button" class="preset" data-pos="bottom-right"><b>Bottom Right</b></button>
+            </div></div>
+        </div>
+      </section>
+      <section class="set-block">
+        <h2>Reset document</h2>
+        <p class="set-note">Restore the default blank cover page and starter assignment outline. You will be asked to confirm first.</p>
+        <button type="button" class="btn btn-outline" id="resetDocBtn">Reset document</button>
+      </section>
+    </div>
+
     <div class="sidebar-actions">
       <div class="warning" id="warning" role="alert" hidden>
         <p id="warningText"></p>
@@ -204,10 +352,17 @@
     </div>
   </aside>
 
-  <main class="preview" aria-label="Cover page preview">
+  <main class="preview" aria-label="Document preview">
     <div class="preview-toolbar">
       <span class="preview-title">Preview</span>
       <span class="a4-tag">A4</span>
+      <button type="button" class="tool-btn" id="pagePrev" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <span class="page-label" id="pageLabel">Page 1 / 1</span>
+      <button type="button" class="tool-btn" id="pageNext" aria-label="Next page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
       <span class="toolbar-spacer"></span>
       <button type="button" class="tool-btn" id="zoomOut" aria-label="Zoom out">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
@@ -277,5 +432,6 @@
 <script src="js/data.js"></script>
 <script src="js/pdf.js"></script>
 <script src="js/app.js"></script>
+<script src="js/editor.js"></script>
 </body>
 </html>
