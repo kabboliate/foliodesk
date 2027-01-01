@@ -700,4 +700,5 @@ body.forum-body { overflow: auto; height: auto; min-height: 100dvh; }
 @media print {
   .forum-head, .forum-banner { display: none !important; }
 }
-.forum-user[hidden], .shared-banner[hidden], .forum-banner[hidden] { display: none !important; }
+.forum-user[hidden], .shared-banner[hidden], .forum-banner[hidden],
+#signInBtn[hidden], #adminBadge[hidden], #forumUserPhoto[hidden] { display: none !important; }

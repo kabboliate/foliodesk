@@ -532,7 +532,7 @@
     state.thread = null;
     $("threadView").hidden = true;
     $("listView").hidden = false;
-    renderList();
+    if (state.ready) loadPosts(true); else renderList();
   }
   window.addEventListener("hashchange", route);
 
