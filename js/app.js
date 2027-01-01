@@ -371,16 +371,18 @@
     setZoom((zoomMode === "fit" ? 1 : zoomLevel) / 1.25);
   });
   $("zoomFit").addEventListener("click", function () { zoomMode = "fit"; applyZoom(); });
-  /* Wheel over the page = zoom (anchored at cursor); wheel outside the
-     page (preview background) scrolls the pane normally. */
-  $("pageStack").addEventListener("wheel", function (e) {
-    var wrap = e.target.closest(".sheet-wrap");
-    if (!wrap) return; // outside pages: pane scrolls normally
+  /* Ctrl+wheel over the preview = zoom (anchored at cursor; trackpad
+     pinch sends ctrlKey wheel too). Plain wheel scrolls normally. */
+  $("previewViewport").addEventListener("wheel", function (e) {
+    if (!e.ctrlKey) return; // plain scroll, even over the page
     e.preventDefault();
     var vp = $("previewViewport");
+    var wrap = e.target.closest(".sheet-wrap") ||
+      document.querySelector("#pageStack .sheet-wrap");
+    if (!wrap) return;
     var rect = wrap.getBoundingClientRect();
-    var px = (e.clientX - rect.left) / rect.width;
-    var py = (e.clientY - rect.top) / rect.height;
+    var px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    var py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
     var delta = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? vp.clientHeight : 1);
     var current = zoomMode === "fit" ? 1 : zoomLevel;
     setZoom(current * Math.exp(-delta * 0.0015));
@@ -388,6 +390,61 @@
     vp.scrollLeft += (next.left + px * next.width) - e.clientX;
     vp.scrollTop += (next.top + py * next.height) - e.clientY;
   }, { passive: false });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Control") document.body.classList.add("ctrl-down");
+  });
+  window.addEventListener("keyup", function (e) {
+    if (e.key === "Control") document.body.classList.remove("ctrl-down");
+  });
+  window.addEventListener("blur", function () {
+    document.body.classList.remove("ctrl-down");
+  });
+
+  /* Sidebar drag-resize: handle on right edge, persisted, all tabs.
+     Double-click resets to per-tab defaults (400 / Assignment 540). */
+  var SIDEBAR_KEY = "foliodesk.sidebarW";
+  var appEl = document.querySelector(".app"), resizer = $("sidebarResizer");
+  function clampSidebar(w) {
+    return Math.round(Math.min(760, Math.max(340,
+      Math.min(w, window.innerWidth - 300))));
+  }
+  function applySidebar(w, persist) {
+    w = clampSidebar(w);
+    appEl.style.setProperty("--sidebar-w", w + "px");
+    resizer.setAttribute("aria-valuenow", w);
+    if (persist) { try { localStorage.setItem(SIDEBAR_KEY, w); } catch (e) {} }
+    applyZoom();
+    return w;
+  }
+  try {
+    var savedW = parseInt(localStorage.getItem(SIDEBAR_KEY), 10);
+    if (savedW) applySidebar(savedW, false);
+  } catch (e) {}
+  resizer.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    try { resizer.setPointerCapture(e.pointerId); } catch (err) {}
+    document.body.classList.add("resizing");
+    var move = function (ev) { applySidebar(ev.clientX, false); };
+    var up = function (ev) {
+      resizer.removeEventListener("pointermove", move);
+      resizer.removeEventListener("pointerup", up);
+      document.body.classList.remove("resizing");
+      applySidebar(ev.clientX, true);
+    };
+    resizer.addEventListener("pointermove", move);
+    resizer.addEventListener("pointerup", up);
+  });
+  resizer.addEventListener("dblclick", function () {
+    try { localStorage.removeItem(SIDEBAR_KEY); } catch (e) {}
+    appEl.style.removeProperty("--sidebar-w");
+    resizer.removeAttribute("aria-valuenow");
+    applyZoom();
+  });
+  resizer.addEventListener("keydown", function (e) {
+    var step = e.shiftKey ? 48 : 16, cur = appEl.querySelector(".sidebar").offsetWidth;
+    if (e.key === "ArrowLeft") { e.preventDefault(); applySidebar(cur - step, true); }
+    if (e.key === "ArrowRight") { e.preventDefault(); applySidebar(cur + step, true); }
+  });
   window.addEventListener("resize", applyZoom);
   $("tabEdit").addEventListener("click", function () { toggleTo("edit"); });
   $("tabPreview").addEventListener("click", function () { toggleTo("preview"); });

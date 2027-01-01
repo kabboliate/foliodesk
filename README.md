@@ -48,12 +48,16 @@ because snapshot push is UTF-8 only).
 
 ## How it works
 
-- `index.html` — app shell (UI v3): static left sidebar with
-  Cover Page | Assignment | Settings tabs (sidebar widens on Assignment for
-  writing width), department chips, accordion cover form, sticky
-  Download/Print/Clear; fixed right preview pane, internal scroll,
-  zoom buttons + wheel-over-page zoom / wheel-outside scroll, page
-  prev/next + Page x/N. Material navy/green palette Kabbo approved;
+- `index.html` — app shell (UI v4, Kabbo fixes 2027-01-02): static left
+  sidebar with Cover Page | Assignment | Settings tabs (400px default,
+  560px on Assignment, drag right edge to resize 340–760px, persisted,
+  double-click resets, arrow keys work), department chips, accordion
+  cover form, sticky Download/Print/Clear; fixed right preview pane,
+  internal scroll, zoom buttons + **Ctrl+scroll zoom only** (plain wheel
+  scrolls, incl. over the page; trackpad pinch zooms), page prev/next +
+  Page x/N. Editor toolbar is one flowing line that wraps when the
+  sidebar narrows; editor is an obvious paper-like editable area;
+  margin presets never wrap. Material navy/green palette Kabbo approved;
   direction from Taste Skill (switchboard/proof/folio) + UI UX Pro Max
   (MD3 tonal surfaces, pill tabs/chips). No hero/steps/FAQ.
 - `css/styles.css` — design system (navy `#1e3a5f` + green `#047857`,
