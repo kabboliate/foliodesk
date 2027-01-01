@@ -1,0 +1,132 @@
+rules_version = '2';
+
+// FolioDesk student forum — Firestore security rules.
+// Public read; Google sign-in (verified email) to write.
+// Admin: kabboliate@gmail.com (verified). Default deny everything else.
+// Paste into Firebase Console → Firestore Database → Rules → Publish.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'kabboliate@gmail.com';
+    }
+    function isAuthor(data) {
+      return signedIn() && request.auth.uid == data.authorId;
+    }
+    function validCategory(c) {
+      return c in ['general', 'english', 'cse', 'eee', 'me', 'ipe', 'ce',
+                   'bba', 'ais', 'economics', 'math', 'physics',
+                   'chemistry', 'law', 'sociology'];
+    }
+    function validAuthorFields(d) {
+      return d.authorId == request.auth.uid
+        && d.authorName is string
+        && d.authorName.size() >= 1 && d.authorName.size() <= 80
+        && d.authorPhoto is string && d.authorPhoto.size() <= 500;
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+             'title', 'body', 'category', 'authorId', 'authorName',
+             'authorPhoto', 'createdAt', 'updatedAt',
+             'commentCount', 'likeCount'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 1
+        && request.resource.data.body.size() <= 5000
+        && validCategory(request.resource.data.category)
+        && validAuthorFields(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.commentCount == 0
+        && request.resource.data.likeCount == 0;
+
+      // Only counters (and activity timestamp) may change, by +-1,
+      // e.g. comment/like batches. Post content is immutable via rules;
+      // authors delete and repost. Admin may fix counters too.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['commentCount', 'likeCount', 'updatedAt'])
+        && request.resource.data.commentCount is int
+        && request.resource.data.likeCount is int
+        && request.resource.data.commentCount >= 0
+        && request.resource.data.likeCount >= 0
+        && (request.resource.data.commentCount
+              - resource.data.commentCount) in [-1, 0, 1]
+        && (request.resource.data.likeCount
+              - resource.data.likeCount) in [-1, 0, 1]
+        && (request.resource.data.updatedAt == resource.data.updatedAt
+            || request.resource.data.updatedAt == request.time);
+
+      allow delete: if isAuthor(resource.data) || isAdmin();
+
+      match /comments/{commentId} {
+        allow read: if true;
+
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly([
+               'body', 'authorId', 'authorName', 'authorPhoto', 'createdAt'])
+          && request.resource.data.body is string
+          && request.resource.data.body.size() >= 1
+          && request.resource.data.body.size() <= 2000
+          && validAuthorFields(request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && exists(/databases/$(database)/documents/posts/$(postId));
+
+        allow update: if false;
+        allow delete: if isAuthor(resource.data) || isAdmin();
+      }
+
+      match /likes/{uid} {
+        // A student may check/create/remove only their own like.
+        allow read: if isAdmin()
+          || (signedIn() && request.auth.uid == uid);
+        allow create: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['createdAt'])
+          && request.resource.data.createdAt == request.time
+          && exists(/databases/$(database)/documents/posts/$(postId));
+        allow update: if false;
+        allow delete: if isAdmin()
+          || (signedIn() && request.auth.uid == uid);
+      }
+    }
+
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+             'postId', 'commentId', 'reason', 'reporterId',
+             'status', 'createdAt'])
+        && request.resource.data.postId is string
+        && request.resource.data.postId.size() >= 1
+        && request.resource.data.postId.size() <= 128
+        && (request.resource.data.commentId == null
+            || (request.resource.data.commentId is string
+                && request.resource.data.commentId.size() <= 128))
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 1
+        && request.resource.data.reason.size() <= 300
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+
+      // Only the admin sees and resolves reports.
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Default deny: users, admin data, anything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

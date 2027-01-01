@@ -38,6 +38,7 @@
 
   var settings = Object.assign({}, DEFAULTS);
   var saveTimer = null, paginateTimer = null;
+  var persistEnabled = true; // off while viewing a shared doc unsaved
 
   /* ---------- sanitizer: whitelist tags/attrs/styles ---------- */
   var OK_TAGS = { P:1, H1:1, H2:1, H3:1, B:1, STRONG:1, I:1, EM:1, U:1, S:1,
@@ -115,6 +116,7 @@
 
   /* ---------- persistence ---------- */
   function saveDoc() {
+    if (!persistEnabled) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       try {
@@ -874,6 +876,35 @@
     setTab: setTab,
     renderPreview: renderPreview,
     sanitizeHtml: sanitizeHtml,
+    getState: function () {
+      return { html: editor.innerHTML, settings: Object.assign({}, settings) };
+    },
+    applyState: function (data, persist) {
+      if (!data) return;
+      if (data.settings) {
+        Object.keys(DEFAULTS).forEach(function (k) {
+          if (data.settings[k] !== undefined) settings[k] = data.settings[k];
+        });
+      }
+      if (data.html != null) editor.innerHTML = sanitizeHtml(data.html);
+      if (!editor.innerHTML.trim()) editor.innerHTML = "<p><br></p>";
+      syncSettingsUi(); applyDocTypography();
+      editor.classList.toggle("is-empty", isEmptyHtml(editor.innerHTML));
+      var words = editor.textContent.trim()
+        ? editor.textContent.trim().split(/\s+/).length : 0;
+      $("wordCount").textContent = words + (words === 1 ? " word" : " words");
+      renderPreview();
+      if (persist) { persistEnabled = true; saveDoc(); }
+    },
+    setPersistEnabled: function (on) { persistEnabled = !!on; },
+    persistNow: function () {
+      persistEnabled = true; clearTimeout(saveTimer);
+      try {
+        localStorage.setItem(DOC_KEY, JSON.stringify({
+          html: editor.innerHTML, settings: settings
+        }));
+      } catch (e) {}
+    },
     _setHtml: function (html) { editor.innerHTML = sanitizeHtml(html); onEdit(); }
   };
 })();

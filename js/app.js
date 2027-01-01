@@ -116,7 +116,9 @@
     });
     updateSummaries(s);
   }
+  var persistEnabled = true;
   function save() {
+    if (!persistEnabled) return; // shared doc: don't overwrite visitor's save
     var data = {};
     REMEMBERED.forEach(function (id) { data[id] = fields[id].value; });
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
@@ -449,7 +451,35 @@
   $("tabEdit").addEventListener("click", function () { toggleTo("edit"); });
   $("tabPreview").addEventListener("click", function () { toggleTo("preview"); });
 
-  window.FolioDesk = { state: state, download: download, filename: filename };
+  var COVER_FIELDS = ["university", "template", "department", "studentName",
+    "studentId", "level", "term", "courseTitle", "courseCode", "assignmentNo",
+    "assignmentTitle", "submissionDate", "teacherName", "designation"];
+  window.FolioDesk = {
+    state: state, download: download, filename: filename,
+    coverFields: function () {
+      var out = {};
+      COVER_FIELDS.forEach(function (id) { out[id] = fields[id].value; });
+      return out;
+    },
+    applyCover: function (data, persist) {
+      if (!data) return;
+      if (data.university && DATA.universities.some(function (u) {
+        return u.id === data.university;
+      })) fields.university.value = data.university;
+      refreshUniversityOptions();
+      COVER_FIELDS.forEach(function (id) {
+        if (id === "university") return;
+        if (data[id] != null) fields[id].value = String(data[id]).slice(0, 300);
+      });
+      if (!currentUniversity().departments.some(function (d) {
+        return d.slug === fields.department.value;
+      })) fields.department.value = "cse";
+      render();
+      if (persist) { persistEnabled = true; save(); }
+    },
+    setPersistEnabled: function (on) { persistEnabled = !!on; },
+    persistNow: function () { persistEnabled = true; save(); }
+  };
   window.FolioDeskUI = {
     applyZoom: applyZoom,
     resetCover: function () { $("resetBtn").click(); }

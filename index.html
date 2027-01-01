@@ -42,6 +42,13 @@
           <span class="brand-sub">BAUST cover page &amp; assignment editor</span>
         </span>
       </a>
+      <div class="shared-banner" id="sharedBanner" role="status" hidden>
+        <p id="sharedBannerText"></p>
+        <div class="shared-banner-actions">
+          <button type="button" class="btn btn-primary" id="sharedSave">Save a copy</button>
+          <button type="button" class="btn btn-ghost" id="sharedDismiss">Dismiss</button>
+        </div>
+      </div>
       <nav class="main-tabs" role="tablist" aria-label="Document sections">
         <button type="button" role="tab" data-tab-btn="cover" aria-selected="true">Cover Page</button>
         <button type="button" role="tab" data-tab-btn="assignment" aria-selected="false">Assignment</button>
@@ -335,6 +342,16 @@
           <button type="button" class="btn btn-ghost" id="fillFirst">Fill them in first</button>
         </div>
       </div>
+      <div class="action-row action-row-sub">
+        <button type="button" class="btn btn-soft" id="shareBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          Share link
+        </button>
+        <a class="btn btn-soft" href="forum.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Student forum
+        </a>
+      </div>
       <div class="action-row">
         <button type="button" class="btn btn-primary btn-big" id="downloadBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
@@ -434,9 +451,28 @@
   </button>
 </div>
 
+<dialog class="share-dialog" id="shareDialog" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">Share this document</h2>
+  <p class="share-intro">No account needed. The document travels inside
+     the link itself — nothing is uploaded.</p>
+  <label class="check-row share-check">
+    <span>Include the assignment text</span>
+    <input type="checkbox" id="shareIncludeAssignment" checked>
+  </label>
+  <label class="share-link-label" for="shareLink">Share link</label>
+  <input class="share-link" id="shareLink" type="text" readonly>
+  <p class="share-note" id="shareNote" role="status"></p>
+  <div class="share-actions">
+    <button type="button" class="btn btn-primary" id="shareCopy">Copy link</button>
+    <button type="button" class="btn btn-outline" id="shareNative" hidden>Share…</button>
+    <button type="button" class="btn btn-ghost" id="shareClose">Close</button>
+  </div>
+</dialog>
+
 <script src="js/data.js"></script>
 <script src="js/pdf.js"></script>
 <script src="js/app.js"></script>
 <script src="js/editor.js"></script>
+<script src="js/share.js"></script>
 </body>
 </html>

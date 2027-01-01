@@ -92,6 +92,68 @@ because snapshot push is UTF-8 only).
   prints correctly via the Print button but is dropped from the
   generated PDF — write the PDF version in English.
 
+## Shareable links (no account, no server)
+
+**Share link** button packs the document into the URL hash:
+`#s=1d.<base64url(deflate-raw(JSON))>` (fallback `#s=1p.<base64url(JSON)>`
+where `CompressionStream` is missing). Payload v1: all cover fields +
+sanitized assignment HTML + settings; a checkbox makes cover-only links.
+Images are never embedded — replaced with a placeholder, sender warned;
+links over ~6,000 characters warn they may break in chat apps (send the
+PDF instead). Anyone with the link can read the document — the dialog
+says so. Opening a link shows a "Shared document" banner: **Save a
+copy** persists it locally, **Dismiss** restores the visitor's own saved
+work; nothing of theirs is overwritten before they choose (persistence
+is paused while viewing, edits included). `js/share.js`.
+
+## Student forum (Firebase)
+
+`forum.html` + `js/forum.js`: public read, Google sign-in to
+post/comment/like/report. Categories General + 14 departments, search
+(loaded posts), sort newest/active, 20-post pages, thread view,
+delete own, report → `reports` collection, admin
+(`kabboliate@gmail.com`) deletes anything and sees open-report count.
+Plain-text bodies rendered with `textContent` (XSS-safe), length limits,
+client cooldowns (30s post / 10s comment). Until real config is filled
+in, the page shows a friendly "launching soon" state instead of crashing.
+
+### Firebase setup (Kabbo, one time)
+
+1. [console.firebase.google.com](https://console.firebase.google.com) →
+   **Add project** (new project owned by Kabbo — do not reuse the old
+   AI Studio project). Analytics optional/off.
+2. **Build → Authentication → Get started → Sign-in method → Google →
+   Enable** (support email: kabboliate@gmail.com).
+3. Authentication → **Settings → Authorized domains → Add domain:**
+   `cover.nirapoddokan.com` (localhost is already allowed for testing).
+4. **Build → Firestore Database → Create database** → production mode →
+   region `asia-south1` (Mumbai, closest) or default.
+5. Firestore → **Rules** tab → paste all of `firestore.rules` →
+   **Publish**. (Public read; verified sign-in to write; strict field
+   validation; likes as `posts/{id}/likes/{uid}`; reports admin-only;
+   default deny.)
+6. Project settings (gear) → **Your apps → Web `</>`** → register app
+   "FolioDesk" → copy the `firebaseConfig` values into
+   `js/firebase-config.js` (replace every `PLACEHOLDER_…`). The web
+   apiKey is not a secret; rules control access.
+7. First category-filtered browse may prompt for a **composite index**
+   (category + createdAt / updatedAt) — click the link in the browser
+   console error / Firestore → Indexes and create it (one click, free).
+8. Publish the site files (add `forum.html`, `js/forum.js`,
+   `js/share.js`, `js/firebase-config.js` to the deploy push list;
+   `firestore.rules` can ship in the repo, it is not secret).
+
+### Moderation notes
+
+- Reports land in Firestore `reports` (status `open`); admin banner in
+  the forum shows the open count; review/delete in Console or in-forum.
+- No anonymous posting — Google account required to write, which keeps
+  spam manageable. Rules cap sizes and lock author identity to the
+  signed-in uid; counters can only move ±1.
+- Free Spark plan limits (50k reads/day etc.) are plenty to start;
+  watch usage in Console → Usage if the forum grows.
+- Students are told in-UI: no phone numbers / student IDs in posts.
+
 ## Add a university or department
 
 Edit `js/data.js` only: add a department object (`slug`, `short`, `name`) to a

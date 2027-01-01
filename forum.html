@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAUST Student Forum — Ask, Answer, Help | FolioDesk</title>
+<meta name="description" content="BAUST Saidpur students ask questions, share assignment help and discuss courses by department. Free, no pop-up ads.">
+<link rel="canonical" href="https://cover.nirapoddokan.com/forum.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BAUST Student Forum | FolioDesk">
+<meta property="og:description" content="Ask questions and help fellow BAUST students, by department.">
+<meta property="og:url" content="https://cover.nirapoddokan.com/forum.html">
+<meta property="og:image" content="https://cover.nirapoddokan.com/assets/baust-logo.png">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="icon" href="assets/baust-logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="forum-body">
+<header class="forum-head">
+  <a class="brand" href="./" aria-label="FolioDesk cover creator">
+    <img src="assets/baust-logo.png" alt="" width="38" height="38">
+    <span class="brand-text">
+      <span class="brand-name">FolioDesk</span>
+      <span class="brand-sub">BAUST student forum</span>
+    </span>
+  </a>
+  <div class="forum-head-actions">
+    <a class="btn btn-soft" href="./">Cover Creator</a>
+    <span class="forum-user" id="forumUser" hidden>
+      <img id="forumUserPhoto" alt="" width="30" height="30">
+      <span id="forumUserName"></span>
+      <span class="admin-badge" id="adminBadge" hidden>Admin</span>
+      <button type="button" class="btn btn-ghost" id="signOutBtn">Sign out</button>
+    </span>
+    <button type="button" class="btn btn-primary" id="signInBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Sign in with Google
+    </button>
+  </div>
+</header>
+
+<main class="forum-main">
+  <div class="forum-banner" id="forumBanner" role="status" hidden></div>
+
+  <!-- Post list view -->
+  <section id="listView">
+    <div class="forum-controls">
+      <div class="forum-cats" id="forumCats" role="group" aria-label="Filter by category"></div>
+      <div class="forum-tools">
+        <label class="forum-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="Search loaded posts…"
+                 aria-label="Search loaded posts">
+        </label>
+        <select id="sortSelect" aria-label="Sort posts">
+          <option value="new">Newest</option>
+          <option value="active">Recently active</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="newPostBtn">New post</button>
+      </div>
+    </div>
+
+    <form class="forum-compose" id="composeForm" hidden>
+      <h2>New post</h2>
+      <div class="field">
+        <label for="postCategory">Category</label>
+        <select id="postCategory"></select>
+      </div>
+      <div class="field">
+        <label for="postTitle">Title</label>
+        <input id="postTitle" type="text" maxlength="140" required
+               placeholder="e.g. CSE-2101 assignment 2 format?">
+      </div>
+      <div class="field">
+        <label for="postBody">Details</label>
+        <textarea id="postBody" rows="6" maxlength="5000" required
+          placeholder="Ask clearly. No personal phone numbers or student IDs."></textarea>
+      </div>
+      <p class="forum-form-note" id="composeNote" role="status"></p>
+      <div class="forum-form-actions">
+        <button type="submit" class="btn btn-primary" id="postSubmit">Post</button>
+        <button type="button" class="btn btn-ghost" id="composeCancel">Cancel</button>
+      </div>
+    </form>
+
+    <p class="forum-status" id="listStatus" role="status"></p>
+    <div class="post-list" id="postList"></div>
+    <button type="button" class="btn btn-outline forum-more" id="loadMoreBtn" hidden>
+      Load more posts
+    </button>
+  </section>
+
+  <!-- Thread view -->
+  <section id="threadView" hidden>
+    <button type="button" class="btn btn-ghost forum-back" id="backBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      All posts
+    </button>
+    <article class="thread-post" id="threadPost"></article>
+    <h2 class="comments-title" id="commentsTitle">Comments</h2>
+    <div class="comment-list" id="commentList"></div>
+    <form class="forum-compose" id="commentForm">
+      <div class="field">
+        <label for="commentBody">Your comment</label>
+        <textarea id="commentBody" rows="4" maxlength="2000" required
+          placeholder="Be helpful and kind."></textarea>
+      </div>
+      <p class="forum-form-note" id="commentNote" role="status"></p>
+      <div class="forum-form-actions">
+        <button type="submit" class="btn btn-primary" id="commentSubmit">Comment</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="fine forum-fine">Free student forum, not affiliated with BAUST.
+     Be kind, no spam, no personal phone numbers or student IDs.
+     Report anything harmful — the admin reviews reports.</p>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/data.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/forum.js"></script>
+</body>
+</html>
