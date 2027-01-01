@@ -111,7 +111,7 @@
   function buildLink(includeAssignment) {
     var payload = buildPayload(includeAssignment);
     return encodePayload(payload).then(function (code) {
-      var base = location.origin + location.pathname;
+      var base = location.origin + location.pathname.replace(/[^/]*$/, "app.html");
       return {
         url: base + "#s=" + code,
         imagesDropped: payload.imagesDropped,

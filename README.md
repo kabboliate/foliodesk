@@ -31,10 +31,12 @@ Opening `index.html` directly as a file also works, except the crest cannot be
 read into the PDF from `file://` in some browsers (the PDF then prints
 text-only). Use a local server for full behaviour.
 
-Add `?demo` to the URL to load sample data (used for screenshots/QA).
-Add `?dept=cse` (or english, eee, me, ipe, ce, bba, ais, economics, math,
-physics, chemistry, law, sociology) to preselect a department — these are the
-shareable/SEO links from the home page chips.
+Add `app.html?demo` to load sample data (used for screenshots/QA).
+Add `app.html?dept=cse` (or english, eee, me, ipe, ce, bba, ais, economics,
+math, physics, chemistry, law, sociology) to preselect a department — these
+are the shareable/SEO links from the landing page chips. Old root links
+(`/?dept=…`, `/?demo`, `/#s=…` share links) redirect to `app.html`
+preserving query+hash.
 
 ## Deploy
 
@@ -48,7 +50,15 @@ because snapshot push is UTF-8 only).
 
 ## How it works
 
-- `index.html` — app shell (UI v4, Kabbo fixes 2027-01-02): static left
+- `index.html` — light landing page (UI v6, 2027-01-02): crest, big
+  FolioDesk title, one line, Cover Creator + Student Forum entry cards,
+  14 department chips to `app.html?dept=<slug>`, small footer. No
+  hero paragraph/badges/steps/FAQ. Old root editor links redirect to app.
+- `app.html` — editor app (moved from index.html in v6, otherwise
+  unchanged; canonical `https://cover.nirapoddokan.com/app.html`, Home +
+  Forum links; share links generated as `app.html#s=…`).
+- `forum.html` — student forum (Home + Cover Creator links).
+- `app.html` — app shell (UI v4, Kabbo fixes 2027-01-02): static left
   sidebar with Cover Page | Assignment | Settings tabs (400px default,
   560px on Assignment, drag right edge to resize 340–760px, persisted,
   double-click resets, arrow keys work), department chips, accordion

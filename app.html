@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAUST Assignment Cover Page &amp; Assignment Editor — Free, No Ads | FolioDesk</title>
+<meta name="description" content="Make your BAUST, Saidpur assignment cover page, write the full assignment, and download a print-ready A4 PDF. Free, no pop-up ads, no sign-up.">
+<link rel="canonical" href="https://cover.nirapoddokan.com/app.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BAUST Assignment Cover Page Maker — Free, No Ads | FolioDesk">
+<meta property="og:description" content="Fill your details once, download a print-ready A4 cover page in seconds. No pop-ups, no paywall, no sign-up.">
+<meta property="og:url" content="https://cover.nirapoddokan.com/app.html">
+<meta property="og:image" content="https://cover.nirapoddokan.com/assets/baust-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="icon" href="assets/baust-logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FolioDesk — BAUST Cover Page Maker",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BDT" },
+  "description": "Free assignment cover page maker for Bangladesh Army University of Science and Technology (BAUST), Saidpur students. All 14 departments. No ads, no sign-up, print-ready A4 PDF."
+}
+</script>
+</head>
+<body data-view="edit" data-tab="cover">
+<div class="app" id="editor">
+
+  <aside class="sidebar">
+    <header class="sidebar-head">
+      <a class="brand" href="./" aria-label="FolioDesk home">
+        <img src="assets/baust-logo.png" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">FolioDesk</span>
+          <span class="brand-sub">BAUST cover page &amp; assignment editor</span>
+        </span>
+      </a>
+      <div class="shared-banner" id="sharedBanner" role="status" hidden>
+        <p id="sharedBannerText"></p>
+        <div class="shared-banner-actions">
+          <button type="button" class="btn btn-primary" id="sharedSave">Save a copy</button>
+          <button type="button" class="btn btn-ghost" id="sharedDismiss">Dismiss</button>
+        </div>
+      </div>
+      <nav class="main-tabs" role="tablist" aria-label="Document sections">
+        <button type="button" role="tab" data-tab-btn="cover" aria-selected="true">Cover Page</button>
+        <button type="button" role="tab" data-tab-btn="assignment" aria-selected="false">Assignment</button>
+        <button type="button" role="tab" data-tab-btn="settings" aria-selected="false">Settings</button>
+      </nav>
+      <div class="mobile-toggle" role="tablist" aria-label="Editor view">
+        <button type="button" id="tabEdit" role="tab" aria-selected="true">Edit</button>
+        <button type="button" id="tabPreview" role="tab" aria-selected="false">Preview</button>
+      </div>
+    </header>
+
+    <div class="sidebar-scroll" id="panelCover" data-panel="cover">
+      <nav class="dept-block" aria-label="Start with your department">
+        <h2>Start with your department</h2>
+        <div class="dept-grid" id="deptLinks"></div>
+      </nav>
+
+      <form class="accordion" id="coverForm" novalidate>
+        <section class="acc" data-acc="university">
+          <h3 class="acc-head">
+            <button type="button" class="acc-btn" aria-expanded="true" aria-controls="acc-university">
+              <span class="acc-title">University &amp; department</span>
+              <span class="acc-summary" data-summary="university"></span>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </h3>
+          <div class="acc-body" id="acc-university">
+            <div class="field">
+              <label for="university">University</label>
+              <select id="university" name="university"></select>
+            </div>
+            <div class="field">
+              <label for="template">Template</label>
+              <select id="template" name="template"></select>
+            </div>
+            <div class="field">
+              <label for="department">Department</label>
+              <select id="department" name="department"></select>
+            </div>
+            <button type="button" class="btn btn-soft btn-next" data-next="details">Continue</button>
+          </div>
+        </section>
+
+        <section class="acc" data-acc="details">
+          <h3 class="acc-head">
+            <button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-details">
+              <span class="acc-title">Your details</span>
+              <span class="acc-summary" data-summary="details"></span>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </h3>
+          <div class="acc-body" id="acc-details" hidden>
+            <div class="field">
+              <label for="studentName">Student name</label>
+              <input id="studentName" name="studentName" type="text" autocomplete="name"
+                     placeholder="e.g. Md. Tanvir Hasan">
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="studentId">Student ID</label>
+                <input id="studentId" name="studentId" type="text" inputmode="numeric"
+                       placeholder="e.g. 210101001">
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="level">Level</label>
+                  <select id="level" name="level">
+                    <option value="1">1</option><option value="2" selected>2</option>
+                    <option value="3">3</option><option value="4">4</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="term">Term</label>
+                  <select id="term" name="term">
+                    <option value="1" selected>1</option><option value="2">2</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-soft btn-next" data-next="assignment">Continue</button>
+          </div>
+        </section>
+
+        <section class="acc" data-acc="assignment">
+          <h3 class="acc-head">
+            <button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-assignment">
+              <span class="acc-title">Assignment</span>
+              <span class="acc-summary" data-summary="assignment"></span>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </h3>
+          <div class="acc-body" id="acc-assignment" hidden>
+            <div class="field">
+              <label for="courseTitle">Course title</label>
+              <input id="courseTitle" name="courseTitle" type="text" placeholder="e.g. Digital Logic Design">
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="courseCode">Course code</label>
+                <input id="courseCode" name="courseCode" type="text" placeholder="e.g. CSE-2101">
+              </div>
+              <div class="field">
+                <label for="assignmentNo">Assignment no.</label>
+                <input id="assignmentNo" name="assignmentNo" type="text" inputmode="numeric" placeholder="e.g. 01">
+              </div>
+            </div>
+            <div class="field">
+              <label for="assignmentTitle">Assignment title</label>
+              <input id="assignmentTitle" name="assignmentTitle" type="text"
+                     placeholder="e.g. Introduction to Logic Gates">
+            </div>
+            <div class="field">
+              <label for="submissionDate">Submission date</label>
+              <input id="submissionDate" name="submissionDate" type="date">
+            </div>
+            <button type="button" class="btn btn-soft btn-next" data-next="submitted">Continue</button>
+          </div>
+        </section>
+
+        <section class="acc" data-acc="submitted">
+          <h3 class="acc-head">
+            <button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-submitted">
+              <span class="acc-title">Submitted to</span>
+              <span class="acc-summary" data-summary="submitted"></span>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </h3>
+          <div class="acc-body" id="acc-submitted" hidden>
+            <div class="field">
+              <label for="teacherName">Teacher name</label>
+              <input id="teacherName" name="teacherName" type="text" placeholder="e.g. Dr. Farhana Rahman">
+            </div>
+            <div class="field">
+              <label for="designation">Designation</label>
+              <input id="designation" name="designation" type="text" placeholder="e.g. Assistant Professor">
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+
+
+    <div class="sidebar-scroll editor-panel" id="panelAssignment" data-panel="assignment" hidden>
+      <div class="editor-toolbar" id="editorToolbar" role="toolbar" aria-label="Assignment formatting">
+        <div class="tb-flow">
+        
+          <button type="button" class="tb-btn" data-cmd="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+          <span class="tb-sep"></span>
+          <select id="tbStyle" aria-label="Text style" title="Text style">
+            <option value="p">Normal</option><option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option><option value="h3">Heading 3</option>
+          </select>
+          <select id="tbFont" aria-label="Font family" title="Font family">
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Arial">Arial</option><option value="Georgia">Georgia</option>
+            <option value="Courier New">Courier New</option>
+          </select>
+          <select id="tbSize" aria-label="Font size" title="Font size">
+            <option>9pt</option><option>10pt</option><option>11pt</option>
+            <option selected>12pt</option><option>14pt</option><option>16pt</option>
+            <option>18pt</option><option>20pt</option><option>24pt</option>
+          </select>
+          <span class="tb-sep"></span>
+        
+          <button type="button" class="tb-btn tb-text" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+          <button type="button" class="tb-btn tb-text" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button>
+          <button type="button" class="tb-btn tb-text" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button>
+          <button type="button" class="tb-btn tb-text" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+          <button type="button" class="tb-btn tb-text" data-cmd="overline" title="Overline" aria-label="Overline"><span class="overline">O</span></button>
+          <span class="tb-sep"></span>
+          <span class="tb-pop-wrap">
+            <button type="button" class="tb-btn" id="tbColorBtn" title="Text color" aria-label="Text color" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16z"/><path d="m13.5 6.5 3 3"/></svg><span class="tb-swatch" id="tbColorSwatch"></span></button>
+            <span class="tb-pop" id="tbColorPop" hidden></span>
+          </span>
+          <span class="tb-pop-wrap">
+            <button type="button" class="tb-btn" id="tbHiBtn" title="Text highlight" aria-label="Text highlight" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><span class="tb-swatch" id="tbHiSwatch"></span></button>
+            <span class="tb-pop" id="tbHiPop" hidden></span>
+          </span>
+          <button type="button" class="tb-btn" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting"><svg viewBox="0 0 24 24"><path d="m13 11 8-8 3 3-8 8"/><path d="m5 13-2 9h9l-2-2"/><path d="M5 13a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-1 1H6l-3-3z" transform="translate(-2 -1) scale(.92)"/></svg></button>
+          <span class="tb-sep"></span>
+        
+          <button type="button" class="tb-btn" data-cmd="justifyLeft" title="Align left" aria-label="Align left"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="justifyCenter" title="Align center" aria-label="Align center"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="justifyRight" title="Align right" aria-label="Align right"><svg viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M6 18h14"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="justifyFull" title="Justify" aria-label="Justify"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <span class="tb-sep"></span>
+          <select id="tbLine" aria-label="Line spacing" title="Line spacing">
+            <option value="">Line</option><option value="1.15">1.15</option>
+            <option value="1.3">1.30</option><option value="1.5">1.50</option>
+            <option value="1.75">1.75</option><option value="2">2.00</option>
+          </select>
+          <select id="tbPara" aria-label="Paragraph spacing" title="Paragraph spacing after">
+            <option value="">Para</option><option value="0">0 pt</option>
+            <option value="4">4 pt</option><option value="6">6 pt</option>
+            <option value="8">8 pt</option><option value="10">10 pt</option>
+            <option value="12">12 pt</option><option value="16">16 pt</option>
+          </select>
+          <span class="tb-sep"></span>
+        
+          <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list"><svg viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 5h1v4M3.5 15.5c.8-.7 2.5-.5 2.5.8 0 1.2-1.7 1.7-2.5 2.7h3"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="outdent" title="Decrease indent" aria-label="Decrease indent"><svg viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10"/><path d="m7 9-3 3 3 3"/></svg></button>
+          <button type="button" class="tb-btn" data-cmd="indent" title="Increase indent" aria-label="Increase indent"><svg viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10"/><path d="m4 9 3 3-3 3"/></svg></button>
+          <span class="tb-sep"></span>
+          <button type="button" class="tb-btn" id="tbImage" title="Insert image" aria-label="Insert image"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></button>
+          <button type="button" class="tb-btn" id="tbTable" title="Insert table" aria-label="Insert table"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button>
+          <button type="button" class="tb-btn" id="tbDivider" title="Insert horizontal divider" aria-label="Insert horizontal divider"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg></button>
+          <button type="button" class="tb-btn" id="tbPageBreak" title="Insert manual page break" aria-label="Insert manual page break"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M3 12h18" stroke-dasharray="3 3"/></svg></button>
+          <input type="file" id="imageFile" accept="image/*" hidden>
+        </div>
+        <div class="tb-dialog" id="tbDialog" hidden></div>
+        <div class="tb-dialog" id="imageBar" hidden>
+          <span>Image width</span>
+          <button type="button" class="chip-btn" data-imgw="40">40%</button>
+          <button type="button" class="chip-btn" data-imgw="70">70%</button>
+          <button type="button" class="chip-btn" data-imgw="100">100%</button>
+          <span class="tb-sep"></span>
+          <button type="button" class="chip-btn" data-imga="left">Left</button>
+          <button type="button" class="chip-btn" data-imga="center">Center</button>
+          <button type="button" class="chip-btn" data-imga="right">Right</button>
+        </div>
+      </div>
+      <div class="editor-body doc-body" id="editorBody" contenteditable="true" role="textbox"
+           aria-multiline="true" aria-label="Assignment text"
+           data-placeholder="Click here and start writing your assignment…"></div>
+      <p class="editor-meta"><span id="wordCount">0 words</span> · Saved automatically on this device.</p>
+    </div>
+
+    <div class="sidebar-scroll" id="panelSettings" data-panel="settings" hidden>
+      <section class="set-block">
+        <h2>Page margins</h2>
+        <div class="preset-row" role="group" aria-label="Margin preset">
+          <button type="button" class="preset" data-preset="standard"><b>Standard</b><span>25.4 mm (1 in)</span></button>
+          <button type="button" class="preset" data-preset="narrow"><b>Narrow</b><span>19 mm (0.75 in)</span></button>
+          <button type="button" class="preset" data-preset="wide"><b>Wide</b><span>31.75 mm (1.25 in)</span></button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="setMarginTop">Top (mm)</label><input id="setMarginTop" type="number" min="10" max="45" step="0.1"></div>
+          <div class="field"><label for="setMarginBottom">Bottom (mm)</label><input id="setMarginBottom" type="number" min="10" max="45" step="0.1"></div>
+          <div class="field"><label for="setMarginLeft">Left (mm)</label><input id="setMarginLeft" type="number" min="10" max="45" step="0.1"></div>
+          <div class="field"><label for="setMarginRight">Right (mm)</label><input id="setMarginRight" type="number" min="10" max="45" step="0.1"></div>
+        </div>
+      </section>
+      <section class="set-block">
+        <h2>Default typography</h2>
+        <div class="field"><label for="setFont">Font family</label>
+          <select id="setFont"><option>Times New Roman</option><option>Arial</option>
+          <option>Georgia</option><option>Courier New</option></select></div>
+        <div class="grid-2">
+          <div class="field"><label for="setSize">Font size (pt)</label>
+            <select id="setSize"><option>10</option><option>11</option><option selected>12</option>
+            <option>13</option><option>14</option></select></div>
+          <div class="field"><label for="setLine">Line spacing</label>
+            <select id="setLine"><option value="1.15">1.15</option><option value="1.3">1.30</option>
+            <option value="1.5">1.50 (Academic Standard)</option><option value="1.75">1.75</option>
+            <option value="2">2.00 (Double)</option></select></div>
+        </div>
+        <div class="field"><label for="setPara">Paragraph spacing (pt)</label>
+          <select id="setPara"><option>0</option><option>4</option><option>6</option>
+          <option selected>8</option><option>10</option><option>12</option><option>16</option></select></div>
+      </section>
+      <section class="set-block">
+        <h2>Pagination &amp; cover page</h2>
+        <label class="check-row"><span>Include University Cover Page</span>
+          <input type="checkbox" id="setIncludeCover" checked></label>
+        <label class="check-row"><span>Show Page Numbers</span>
+          <input type="checkbox" id="setShowNumbers" checked></label>
+        <div id="numberOptions">
+          <label class="check-row"><span>Hide page number on Cover Page</span>
+            <input type="checkbox" id="setSkipCover" checked></label>
+          <div class="field"><label>Page Number Position</label>
+            <div class="preset-row two" role="group" aria-label="Page number position">
+              <button type="button" class="preset" data-pos="bottom-center"><b>Bottom Center</b></button>
+              <button type="button" class="preset" data-pos="bottom-right"><b>Bottom Right</b></button>
+            </div></div>
+        </div>
+      </section>
+      <section class="set-block">
+        <h2>Reset document</h2>
+        <p class="set-note">Restore the default blank cover page and starter assignment outline. You will be asked to confirm first.</p>
+        <button type="button" class="btn btn-outline" id="resetDocBtn">Reset document</button>
+      </section>
+    </div>
+
+    <div class="sidebar-actions">
+      <div class="warning" id="warning" role="alert" hidden>
+        <p id="warningText"></p>
+        <div class="warning-actions">
+          <button type="button" class="btn btn-primary" id="downloadAnyway">Download anyway</button>
+          <button type="button" class="btn btn-ghost" id="fillFirst">Fill them in first</button>
+        </div>
+      </div>
+      <div class="action-row action-row-sub">
+        <button type="button" class="btn btn-soft" id="shareBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          Share link
+        </button>
+        <a class="btn btn-soft" href="./">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>
+          Home
+        </a>
+        <a class="btn btn-soft" href="forum.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Student forum
+        </a>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn btn-primary btn-big" id="downloadBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+          Download PDF
+        </button>
+        <button type="button" class="btn btn-outline btn-big" id="printBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print
+        </button>
+        <button type="button" class="btn btn-ghost btn-clear" id="resetBtn" title="Clear all fields">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Clear
+        </button>
+      </div>
+      <p class="fine">Free student tool, not affiliated with BAUST. Check your department's required format before submission.</p>
+    </div>
+  </aside>
+  <div class="sidebar-resizer" id="sidebarResizer" role="separator" aria-orientation="vertical"
+       aria-label="Resize sidebar" aria-valuemin="340" aria-valuemax="760" tabindex="0"
+       title="Drag to resize · Double-click to reset"></div>
+
+  <main class="preview" aria-label="Document preview">
+    <div class="preview-toolbar">
+      <span class="preview-title">Preview</span>
+      <span class="a4-tag">A4</span>
+      <button type="button" class="tool-btn" id="pagePrev" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <span class="page-label" id="pageLabel">Page 1 / 1</span>
+      <button type="button" class="tool-btn" id="pageNext" aria-label="Next page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <span class="toolbar-spacer"></span>
+      <span class="zoom-hint">Ctrl+scroll to zoom</span>
+      <button type="button" class="tool-btn" id="zoomOut" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
+      </button>
+      <span class="zoom-label" id="zoomLabel">Fit</span>
+      <button type="button" class="tool-btn" id="zoomIn" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+      </button>
+      <button type="button" class="tool-btn tool-btn-text" id="zoomFit">Fit page</button>
+    </div>
+    <div class="preview-viewport" id="previewViewport">
+      <div class="page-stack" id="pageStack">
+        <div class="sheet-wrap" id="sheetWrap">
+          <article class="sheet" id="sheet" aria-label="Cover page preview">
+            <div class="cover-uni" id="sheetUni"></div>
+            <div class="cover-logo"><img id="sheetCrest" src="assets/baust-logo.png" alt="University emblem"></div>
+            <div class="cover-heading" id="sheetHeading">Assignment</div>
+            <div class="cover-info">
+              <table>
+                <colgroup><col class="cover-col-label"><col class="cover-col-colon"><col></colgroup>
+                <tbody>
+                  <tr><td class="cover-label">Department</td><td class="cover-colon">:</td><td class="cover-value" data-bind="departmentName"></td></tr>
+                  <tr><td class="cover-label">Course Title</td><td class="cover-colon">:</td><td class="cover-value" data-bind="courseTitle"></td></tr>
+                  <tr><td class="cover-label">Course Code</td><td class="cover-colon">:</td><td class="cover-value" data-bind="courseCode"></td></tr>
+                  <tr><td class="cover-label">Assignment No</td><td class="cover-colon">:</td><td class="cover-value" data-bind="assignmentNo"></td></tr>
+                  <tr><td class="cover-label">Assignment Name</td><td class="cover-colon">:</td><td class="cover-value" data-bind="assignmentTitle"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="cover-boxes">
+              <div class="cover-box-col">
+                <div class="cover-box-heading" id="sheetSubmittedBy">Submitted By</div>
+                <div class="cover-box cover-box-by">
+                  <div data-row="Name" data-bind="studentName"></div>
+                  <div data-row="Id" data-bind="studentId"></div>
+                  <div class="cover-level-term">
+                    <div data-row="Level" data-bind="level"></div>
+                    <div data-row="Term" data-bind="term"></div>
+                  </div>
+                  <div data-row="Date of submission" data-bind="dateLabel"></div>
+                </div>
+              </div>
+              <div class="cover-box-col">
+                <div class="cover-box-heading" id="sheetSubmittedTo">Submitted To</div>
+                <div class="cover-box cover-box-to">
+                  <div data-row="Name of the Teacher" data-bind="teacherName"></div>
+                  <div data-row="Designation" data-bind="designation"></div>
+                  <div data-row="Signature" data-bind="signature"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="sticky-bar">
+  <button type="button" class="btn btn-outline" id="stickyPrint">Print</button>
+  <button type="button" class="btn btn-primary" id="stickyDownload">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+    Download PDF
+  </button>
+</div>
+
+<dialog class="share-dialog" id="shareDialog" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">Share this document</h2>
+  <p class="share-intro">No account needed. The document travels inside
+     the link itself — nothing is uploaded.</p>
+  <label class="check-row share-check">
+    <span>Include the assignment text</span>
+    <input type="checkbox" id="shareIncludeAssignment" checked>
+  </label>
+  <label class="share-link-label" for="shareLink">Share link</label>
+  <input class="share-link" id="shareLink" type="text" readonly>
+  <p class="share-note" id="shareNote" role="status"></p>
+  <div class="share-actions">
+    <button type="button" class="btn btn-primary" id="shareCopy">Copy link</button>
+    <button type="button" class="btn btn-outline" id="shareNative" hidden>Share…</button>
+    <button type="button" class="btn btn-ghost" id="shareClose">Close</button>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/share.js"></script>
+</body>
+</html>

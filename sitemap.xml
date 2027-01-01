@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cover.nirapoddokan.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=english</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=cse</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=eee</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=me</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=ipe</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=ce</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=bba</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=ais</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=economics</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=math</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=physics</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=chemistry</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=law</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cover.nirapoddokan.com/?dept=sociology</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://cover.nirapoddokan.com/forum.html</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=english</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=cse</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=eee</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=me</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=ipe</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=ce</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=bba</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=ais</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=economics</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=math</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=physics</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=chemistry</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=law</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cover.nirapoddokan.com/app.html?dept=sociology</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

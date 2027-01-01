@@ -702,3 +702,54 @@ body.forum-body { overflow: auto; height: auto; min-height: 100dvh; }
 }
 .forum-user[hidden], .shared-banner[hidden], .forum-banner[hidden],
 #signInBtn[hidden], #adminBadge[hidden], #forumUserPhoto[hidden] { display: none !important; }
+
+/* ---- v6: landing page (light threshold: name, two entries, dept chips) ---- */
+body.landing-body { overflow: auto; height: auto; min-height: 100dvh; }
+.landing {
+  max-width: 720px; margin: 0 auto; padding: 56px 20px 40px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.landing-head img { display: block; margin: 0 auto 14px; }
+.landing-head h1 {
+  font-size: clamp(44px, 9vw, 64px); font-weight: 700; color: var(--navy);
+  letter-spacing: -.015em; line-height: 1.02;
+}
+.landing-line { color: var(--muted); font-size: 17px; font-weight: 400; margin: 12px auto 0; max-width: 46ch; }
+.landing-entries {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  width: 100%; margin-top: 34px; text-align: left;
+}
+.entry-card {
+  display: flex; align-items: center; gap: 14px; min-height: 92px;
+  padding: 18px; border-radius: 16px; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--navy); box-shadow: var(--shadow);
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.entry-card:hover { border-color: var(--green); transform: translateY(-1px); }
+.entry-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.entry-primary:hover { background: var(--navy-dark); border-color: var(--navy-dark); }
+.entry-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 12px; flex: none;
+  background: var(--green-soft); color: var(--green-dark);
+}
+.entry-primary .entry-icon { background: rgba(255,255,255,.14); color: #fff; }
+.entry-icon svg { width: 24px; height: 24px; }
+.entry-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.entry-title { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15; }
+.entry-sub { font-size: 14px; font-weight: 400; color: var(--muted); }
+.entry-primary .entry-sub { color: rgba(255,255,255,.82); }
+.entry-arrow { margin-left: auto; color: var(--muted); display: inline-flex; }
+.entry-primary .entry-arrow { color: rgba(255,255,255,.85); }
+.entry-arrow svg { width: 20px; height: 20px; }
+.landing-depts { width: 100%; margin-top: 36px; }
+.landing-depts h2 { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+.landing-chips { justify-content: center; }
+.landing-foot { margin-top: 44px; }
+.landing-foot p { color: var(--muted); font-size: 13px; font-weight: 400; margin: 0; }
+@media (max-width: 560px) {
+  .landing { padding: 40px 16px 32px; }
+  .landing-entries { grid-template-columns: 1fr; }
+  .entry-card { min-height: 80px; }
+}
