@@ -45,15 +45,20 @@
     $("sheetSubmittedBy").textContent = uni.submittedByHeading;
     $("sheetSubmittedTo").textContent = uni.submittedToHeading;
   }
+  var CHIP_LABELS = { english: "English", economics: "Economics", math: "Mathematics",
+    physics: "Physics", chemistry: "Chemistry", law: "Law", sociology: "Sociology" };
   function buildDeptLinks() {
     var wrap = $("deptLinks");
     DATA.universities[0].departments.forEach(function (d) {
       var a = document.createElement("a");
-      a.href = "?dept=" + d.slug + "#editor";
-      a.textContent = d.short;
+      a.href = "?dept=" + d.slug;
+      a.textContent = CHIP_LABELS[d.slug] || d.short;
       a.title = d.name + " cover page";
-      a.addEventListener("click", function () {
+      a.dataset.dept = d.slug;
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
         fields.department.value = d.slug;
+        try { history.replaceState(null, "", "?dept=" + d.slug); } catch (err) {}
         save(); render();
       });
       wrap.appendChild(a);
@@ -105,12 +110,16 @@
       // Original: "Label: value"; empty values stay blank (no dash).
       el.textContent = row ? row + ": " + v : v;
     });
+    document.querySelectorAll("#deptLinks a").forEach(function (a) {
+      if (a.dataset.dept === fields.department.value) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    updateSummaries(s);
   }
   function save() {
     var data = {};
     REMEMBERED.forEach(function (id) { data[id] = fields[id].value; });
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
-    $("savedNote").hidden = !data.studentName && !data.studentId;
   }
   function restore() {
     var data = null;
@@ -184,12 +193,60 @@
         missing.map(function (k) { return k[1]; }).join(", ") +
         ". Those will be blank on the cover.";
       $("warning").hidden = false;
-      $("warning").scrollIntoView({ behavior: "smooth", block: "center" });
       $("downloadAnyway").focus();
       return;
     }
     $("warning").hidden = true;
     download();
+  }
+
+  /* Accordion sections: one open at a time, Continue advances. */
+  var ACC_FIELDS = {
+    university: "department", details: "studentName",
+    assignment: "courseTitle", submitted: "teacherName"
+  };
+  function openSection(name, focusFirst) {
+    document.querySelectorAll(".acc").forEach(function (sec) {
+      var open = sec.dataset.acc === name;
+      sec.querySelector(".acc-btn").setAttribute("aria-expanded", open ? "true" : "false");
+      sec.querySelector(".acc-body").hidden = !open;
+    });
+    if (focusFirst && ACC_FIELDS[name]) fields[ACC_FIELDS[name]].focus();
+  }
+  function sectionOf(fieldId) {
+    var el = fields[fieldId];
+    var sec = el && el.closest(".acc");
+    return sec ? sec.dataset.acc : "details";
+  }
+  function updateSummaries(s) {
+    var set = function (name, text) {
+      var el = document.querySelector('[data-summary="' + name + '"]');
+      if (el) el.textContent = text || "";
+    };
+    set("university", s.departmentShort);
+    set("details", s.studentName || s.studentId);
+    set("assignment", s.courseCode || s.assignmentTitle);
+    set("submitted", s.teacherName);
+  }
+
+  /* Preview zoom: scale the sheet wrapper only; cover internals untouched.
+     Fit = whole A4 page visible in the pane. Zoom steps resize the wrapper
+     width, the pane scrolls internally (page stack holds future pages). */
+  var zoomMode = "fit", zoomLevel = 1;
+  function fitWidth() {
+    var vp = $("previewViewport");
+    var availW = vp.clientWidth - 48, availH = vp.clientHeight - 48;
+    return Math.max(240, Math.min(availW, availH * 794 / 1123, 860));
+  }
+  function applyZoom() {
+    var w = fitWidth() * (zoomMode === "fit" ? 1 : zoomLevel);
+    $("sheetWrap").style.width = Math.round(w) + "px";
+    $("zoomLabel").textContent = zoomMode === "fit" ? "Fit" : Math.round(zoomLevel * 100) + "%";
+  }
+  function setZoom(level) {
+    zoomMode = "manual";
+    zoomLevel = Math.min(2.5, Math.max(0.4, level));
+    applyZoom();
   }
 
   /* Init */
@@ -198,7 +255,7 @@
   fields.department.value = "cse";
   buildDeptLinks();
   fields.submissionDate.value = today();
-  var hadSaved = restore();
+  restore();
   var params = new URLSearchParams(location.search);
   var deptParam = params.get("dept");
   if (deptParam && currentUniversity().departments.some(function (d) { return d.slug === deptParam; })) {
@@ -217,8 +274,8 @@
     fields.designation.value = "Assistant Professor";
     save();
   }
-  if (hadSaved || fields.studentName.value) $("savedNote").hidden = false;
   render();
+  applyZoom();
 
   Object.keys(fields).forEach(function (id) {
     fields[id].addEventListener("input", function () { save(); render(); });
@@ -236,9 +293,9 @@
     fields.level.value = "2"; fields.term.value = "1";
     fields.submissionDate.value = today();
     $("warning").hidden = true;
-    $("savedNote").hidden = true;
     render();
-    fields.studentName.focus();
+    setView("edit");
+    openSection("details", true);
   });
   $("downloadBtn").addEventListener("click", requestDownload);
   $("stickyDownload").addEventListener("click", requestDownload);
@@ -249,7 +306,7 @@
     $("warning").hidden = true;
     setView("edit");
     var first = KEY_FIELDS.find(function (k) { return !fields[k[0]].value.trim(); });
-    if (first) fields[first[0]].focus();
+    if (first) { openSection(sectionOf(first[0])); fields[first[0]].focus(); }
   });
   function doPrint() { setView("preview"); setTimeout(function () { window.print(); }, 60); }
   $("printBtn").addEventListener("click", doPrint);
@@ -263,10 +320,29 @@
   document.body.dataset.view = "edit";
   function toggleTo(view) {
     setView(view);
-    if (window.innerWidth <= 860) {
-      $("editor").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (view === "preview") requestAnimationFrame(applyZoom);
   }
+  document.querySelectorAll(".acc-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sec = btn.closest(".acc");
+      var isOpen = btn.getAttribute("aria-expanded") === "true";
+      if (isOpen) {
+        btn.setAttribute("aria-expanded", "false");
+        sec.querySelector(".acc-body").hidden = true;
+      } else openSection(sec.dataset.acc);
+    });
+  });
+  document.querySelectorAll("[data-next]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openSection(btn.dataset.next, true); });
+  });
+  $("zoomIn").addEventListener("click", function () {
+    setZoom((zoomMode === "fit" ? 1 : zoomLevel) * 1.25);
+  });
+  $("zoomOut").addEventListener("click", function () {
+    setZoom((zoomMode === "fit" ? 1 : zoomLevel) / 1.25);
+  });
+  $("zoomFit").addEventListener("click", function () { zoomMode = "fit"; applyZoom(); });
+  window.addEventListener("resize", applyZoom);
   $("tabEdit").addEventListener("click", function () { toggleTo("edit"); });
   $("tabPreview").addEventListener("click", function () { toggleTo("preview"); });
 

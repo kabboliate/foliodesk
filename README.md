@@ -37,30 +37,22 @@ shareable/SEO links from the home page chips.
 
 ## Deploy
 
-Live target: **https://cover.nirapoddokan.com** via GitHub Pages, from the
-public repo **kabboliate/foliodesk** (Kabbo's decision, 2027-01-01; no ads).
-This folder is the deploy copy — only deployable site files, no preview
-evidence, no original source.
-
-**GitHub Pages:** push this folder to `kabboliate/foliodesk` (branch root) →
-Settings → Pages → deploy from branch (root), custom domain
-`cover.nirapoddokan.com` (the `CNAME` file in this folder already carries
-it; `.nojekyll` keeps GitHub from processing the files). It is plain
-HTML/CSS/JS, no build step.
-
-**DNS (Cloudflare, nirapoddokan.com zone):** one record —
-`CNAME cover -> kabboliate.github.io`, proxy status **DNS only (grey
-cloud)**, so GitHub Pages can issue its SSL certificate. Root domain and
-email records are untouched. Then enable "Enforce HTTPS" in Pages settings
-once the certificate is issued.
-
-Canonical/OG URLs, `robots.txt` and `sitemap.xml` already point at
-cover.nirapoddokan.com. After go-live, submit
-`https://cover.nirapoddokan.com/sitemap.xml` to Google Search Console.
+**Live:** https://cover.nirapoddokan.com — public repo
+[kabboliate/foliodesk](https://github.com/kabboliate/foliodesk), GitHub Pages
+from `main`/(root), Cloudflare DNS `CNAME cover -> kabboliate.github.io`
+(DNS-only/grey cloud). Enforce HTTPS after certificate issuance. Plain
+HTML/CSS/JS, no build step. Deploy copy: `~/workspace/foliodesk-deploy/`
+(11 files incl. `CNAME`/`.nojekyll`; crest PNG uploaded via GitHub web
+because snapshot push is UTF-8 only).
 
 ## How it works
 
-- `index.html` — page, hero, editor form, live A4 preview, FAQ, SEO/OG/JSON-LD.
+- `index.html` — app shell (2027-01-01 UI v2 per Kabbo): static left sidebar
+  (big FolioDesk title, department chips, accordion form sections with
+  Continue, sticky Download/Print/Clear) + fixed right preview pane that
+  scrolls internally with zoom in/out/fit and a page-stack container for
+  future multi-page documents. No hero/steps/FAQ. SEO/OG/JSON-LD kept
+  (FAQ schema removed with the FAQ). Canonical: cover.nirapoddokan.com.
 - `css/styles.css` — design system (navy `#1e3a5f` + green `#047857`,
   Outfit/Work Sans) for the site around the editor. The cover sheet is the
   original 794×1123px design scaled with CSS container units (`--u` = one
@@ -69,7 +61,8 @@ cover.nirapoddokan.com. After go-live, submit
 - `js/data.js` — all universities/departments/templates in one config.
 - `js/app.js` — editor logic, `localStorage` remember-me
   (name/ID/department/level/term/teacher, device-only), gentle empty-field
-  warning before download, mobile Edit/Preview toggle + sticky download bar.
+  warning before download, accordion + preview zoom logic, mobile
+  Edit/Preview toggle + sticky download bar.
 - `js/pdf.js` — hand-written vector PDF generator; the cover drawing is a
   faithful port of the original `renderCoverPageToPdf` coordinates
   (PX_TO_MM = 210/794, Times Bold 17/20pt headings, Times Italic 12/11pt
@@ -97,10 +90,9 @@ do not swap them in.
 
 ## TODOs (Kabbo's decisions)
 
-- [x] Domain: `cover.nirapoddokan.com` subdomain (root stays free);
-      canonical/OG/robots/sitemap updated. Submit sitemap to Google Search
-      Console after go-live.
-- [x] GitHub repo: public, `kabboliate/foliodesk`, GitHub Pages.
+- [x] Domain: `cover.nirapoddokan.com` live via GitHub Pages + Cloudflare
+      CNAME (2027-01-01). Still: submit sitemap to Google Search Console.
+- [x] GitHub repo: public, kabboliate/foliodesk, pushed 2027-01-01.
 - [ ] Ads/analytics: currently none, by design. Decide before adding any —
       the whole point is no pop-up ads. If analytics is wanted, prefer a
       privacy-light option and update the "nothing is uploaded" copy.
